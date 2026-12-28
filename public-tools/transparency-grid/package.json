@@ -1,0 +1,91 @@
+{
+  "name": "skynet-transparency-grid",
+  "displayName": "Skynet Transparency Grid",
+  "description": "Preview, tile, and restore floating VS Code editors on Windows.",
+  "publisher": "zek21",
+  "version": "3.4.9",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.cjs",
+  "activationEvents": [
+    "onCommand:screenmemory.transparencyGrid",
+    "onCommand:screenmemory.transparencyGridPanel",
+    "onCommand:screenmemory.transparencyGridPage",
+    "onCommand:screenmemory.transparencyGridRestore",
+    "onCommand:screenmemory.transparencyGridClose"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zek21/Skynet-AI.git"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "screenmemory.transparencyGrid",
+        "title": "Skynet: Transparency Grid",
+        "category": "Skynet AI"
+      },
+      {
+        "command": "screenmemory.transparencyGridPanel",
+        "title": "Transparency Grid Panel",
+        "category": "Skynet AI"
+      },
+      {
+        "command": "screenmemory.transparencyGridPage",
+        "title": "Skynet: Transparency Grid Page",
+        "category": "Skynet AI"
+      },
+      {
+        "command": "screenmemory.transparencyGridRestore",
+        "title": "Restore Previous Transparency Grid Layout",
+        "category": "Skynet AI"
+      },
+      {
+        "command": "screenmemory.transparencyGridClose",
+        "title": "Skynet: Close Transparency Grid",
+        "category": "Skynet AI"
+      }
+    ],
+    "configuration": {
+      "title": "Skynet Transparency Grid",
+      "properties": {
+        "screenmemory.transparencyGrid.maxTilesPerMonitor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "default": 4,
+          "scope": "application",
+          "description": "Maximum visible Transparency Grid tiles on each monitor. Extra files are paged. A limit of one shows one full-size floating editor per monitor."
+        },
+        "screenmemory.transparencyGrid.startSide": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "default": "left",
+          "scope": "application",
+          "enumDescriptions": [
+            "Start on the leftmost monitor and fill each row left to right.",
+            "Start on the rightmost monitor and fill each row right to left."
+          ],
+          "description": "Starting side for Transparency Grid. Also applies when only one monitor is connected."
+        },
+        "screenmemory.transparencyGrid.pythonExecutable": {
+          "type": "string",
+          "default": "py",
+          "scope": "machine",
+          "description": "Python 3 executable or absolute path. The Windows py launcher is the default."
+        }
+      }
+    }
+  }
+}
